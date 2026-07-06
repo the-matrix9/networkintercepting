@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0f1420;
+}
+::-webkit-scrollbar-thumb {
+  background: #2c3548;
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3c4760;
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
+
+@layer components {
+  .icon-btn {
+    @apply flex items-center justify-center w-7 h-7 rounded text-slate-400 hover:text-slate-100 hover:bg-base-800 transition-colors;
+  }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.animate-pulse-dot {
+  animation: pulse-dot 1.4s ease-in-out infinite;
+}
+
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  color: #94a3b8;
+}
+.icon-btn:hover {
+  background: #212838;
+  color: #e2e8f0;
+}
+.icon-btn:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}

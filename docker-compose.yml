@@ -1,0 +1,24 @@
+services:
+  backend:
+    build: ./backend
+    container_name: netinspect-backend
+    restart: unless-stopped
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:///./data/network_inspector.db
+    volumes:
+      - backend-data:/app/data
+    ports:
+      - "8000:8000"
+    shm_size: "1gb"
+
+  frontend:
+    build: ./frontend
+    container_name: netinspect-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+
+volumes:
+  backend-data:
